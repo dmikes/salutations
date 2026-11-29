@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You — Interactive Lotus Card</title>
+    <!-- Custom Lotus Browser Tab Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='w' cx='50%25' cy='55%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%233be8dc'/%3E%3Cstop offset='65%25' stop-color='%230e8a94'/%3E%3Cstop offset='100%25' stop-color='%23043b47'/%3E%3C/radialGradient%3E%3ClinearGradient id='p1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff94bd'/%3E%3Cstop offset='100%25' stop-color='%23c41e5c'/%3E%3C/linearGradient%3E%3ClinearGradient id='p2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffd4e5'/%3E%3Cstop offset='75%25' stop-color='%23ff6b9b'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23w)'/%3E%3Cellipse cx='32' cy='41' rx='26' ry='13' fill='none' stroke='%2399fff5' stroke-opacity='0.35' stroke-width='1.2'/%3E%3Cpath d='M32 40 L54 37 A23 11 0 1 0 52 44 Z' fill='%23085c52'/%3E%3Cg transform='translate(32,38)'%3E%3Cpath d='M0 3 C-9 5 -23 4 -26 -2 C-20 -6 -8 -3 0 3 Z' fill='url(%23p1)'/%3E%3Cpath d='M0 3 C9 5 23 4 26 -2 C20 -6 8 -3 0 3 Z' fill='url(%23p1)'/%3E%3Cpath d='M0 4 C-6 8 -18 9 -22 5 C-17 0 -6 0 0 4 Z' fill='url(%23p1)'/%3E%3Cpath d='M0 4 C6 8 18 9 22 5 C17 0 6 0 0 4 Z' fill='url(%23p1)'/%3E%3Cpath d='M0 2 C-9 -3 -20 -11 -19 -18 C-13 -17 -5 -8 0 2 Z' fill='url(%23p1)'/%3E%3Cpath d='M0 2 C9 -3 20 -11 19 -18 C13 -17 5 -8 0 2 Z' fill='url(%23p1)'/%3E%3Cpath d='M0 1 C-6 -7 -11 -19 -9 -25 C-3 -21 -1 -10 0 1 Z' fill='url(%23p1)'/%3E%3Cpath d='M0 1 C6 -7 11 -19 9 -25 C3 -21 1 -10 0 1 Z' fill='url(%23p1)'/%3E%3Cpath d='M0 1 C-5 -8 -5 -20 0 -27 C5 -20 5 -8 0 1 Z' fill='url(%23p2)'/%3E%3Cpath d='M0 2 C-6 -3 -10 -12 -8 -18 C-4 -14 -1 -6 0 2 Z' fill='url(%23p2)'/%3E%3Cpath d='M0 2 C6 -3 10 -12 8 -18 C4 -14 1 -6 0 2 Z' fill='url(%23p2)'/%3E%3Ccircle cx='0' cy='-5' r='3' fill='%23fde047'/%3E%3Cpath d='M0 4 C-4 9 -3 13 0 14 C3 13 4 9 0 4 Z' fill='url(%23p2)'/%3E%3C/g%3E%3C/svg%3E">
+    <!-- Google Fonts: Playfair Display, Lora, and Inter for editorial typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --water-deep: #04333d;
+            --water-mid: #086875;
+            --water-glow: #18b8b3;
+            --water-bright: #5ce8dc;
+            --paper-base: #fcfaf5;
+            --paper-inner: #f7f3e8;
+            --ink-primary: #1a2c30;
+            --ink-secondary: #4a6368;
+            --accent-gold: #c9973e;
+            --accent-lotus: #e34c7a;
+            --card-width: min(460px, 92vw);
+            --card-height: min(640px, 84vh);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--water-deep);
+            color: var(--ink-primary);
+            user-select: none;
+        }
+
+        body {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 1.25rem 1rem 2.75rem;
+        }
+
+        /* Full-viewport interactive water canvas */
+        #waterCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            display: block;
+            pointer-events: none;
+        }
+
+        /* Ambient underwater radial glow layer */
+        .ambient-pool-glow {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(72, 232, 218, 0.24) 0%, rgba(16, 152, 160, 0.12) 42%, rgba(3, 35, 44, 0.72) 100%);
+        }
+
+        /* 3D Perspective Stage */
+        .stage {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 2200px;
+            -webkit-perspective: 2200px;
+            margin: auto 0;
+        }
+
+        /* Centered Notepad Card Container */
+        .card-container {
+            position: relative;
+            width: var(--card-width);
+            height: var(--card-height);
+            margin: 0 auto;
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+            transition: transform 0.85s cubic-bezier(0.28, 0.84, 0.34, 1);
+            cursor: pointer;
+        }
+
+        @media (hover: hover) {
+            .card-container:not(.is-open):hover {
+                transform: translateY(-6px) rotateX(3deg);
+            }
+        }
+
+        /* Shared Card Leaf Styling */
+        .card-leaf {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 18px;
+            box-shadow:
+                0 28px 60px rgba(2, 24, 32, 0.55),
+                0 8px 20px rgba(4, 42, 52, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        /* ---------------- FRONT COVER (Top-Bound Vertical Notepad Hinge) ---------------- */
+        .card-front-hinge {
+            position: absolute;
+            inset: 0;
+            transform-origin: top center;
+            -webkit-transform-origin: top center;
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+            transition: transform 1.05s cubic-bezier(0.32, 0.82, 0.32, 1);
+            z-index: 10;
+        }
+
+        .card-container.is-open .card-front-hinge {
+            transform: rotateX(176deg);
+            pointer-events: none;
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 18px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            overflow: hidden;
+        }
+
+        /* Front Cover Exterior: Luminous Bottom-Lit Pool Water */
+        .front-cover {
+            background:
+                radial-gradient(ellipse at 50% 62%, #52f2e4 0%, #16b5b2 32%, #097685 68%, #04414f 100%);
+            border: 1.5px solid rgba(165, 255, 247, 0.42);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2rem 1.5rem 1.75rem;
+            box-shadow:
+                0 26px 55px rgba(1, 22, 30, 0.6),
+                inset 0 0 48px rgba(114, 255, 242, 0.32),
+                inset 0 1px 1px rgba(255, 255, 255, 0.55);
+        }
+
+        /* Animated caustic light mesh overlay on the cover water */
+        .cover-caustics {
+            position: absolute;
+            inset: -20%;
+            background:
+                radial-gradient(circle at 30% 35%, rgba(186, 255, 248, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 72% 65%, rgba(110, 247, 234, 0.28) 0%, transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(255, 255, 255, 0.2) 0%, transparent 40%);
+            filter: blur(12px);
+            animation: poolPulse 7s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes poolPulse {
+            0% { opacity: 0.78; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.04); }
+        }
+
+        /* Subtle top-binding crease shadow along the top hinge */
+        .spine-crease {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 18px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.28), rgba(255, 255, 255, 0.1) 45%, transparent);
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        /* Subtle gold corner brackets on the front cover */
+        .corner-ornament {
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            border-color: rgba(235, 255, 252, 0.45);
+            border-style: solid;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .corner-tl { top: 14px; left: 14px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 8px; }
+        .corner-tr { top: 14px; right: 14px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 8px; }
+        .corner-bl { bottom: 14px; left: 14px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 8px; }
+        .corner-br { bottom: 14px; right: 14px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 8px; }
+
+        /* Cover Top Header */
+        .cover-header {
+            position: relative;
+            z-index: 4;
+            text-align: center;
+            margin-top: 0.35rem;
+        }
+
+        .cover-eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: rgba(230, 255, 252, 0.88);
+            font-weight: 500;
+            text-shadow: 0 1px 6px rgba(3, 44, 54, 0.45);
+        }
+
+        .cover-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.75rem, 4.8vw, 2.25rem);
+            font-weight: 500;
+            color: #ffffff;
+            letter-spacing: 0.03em;
+            margin-top: 0.25rem;
+            text-shadow: 0 3px 16px rgba(3, 45, 56, 0.48);
+        }
+
+        /* Floating Lotus Centerpiece */
+        .lotus-wrapper {
+            position: relative;
+            z-index: 4;
+            width: min(295px, 76%);
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: lotusFloat 5.6s ease-in-out infinite;
+        }
+
+        @keyframes lotusFloat {
+            0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+            50% { transform: translateY(-9px) rotate(1deg); }
+        }
+
+        /* Animated concentric water ripples around the lily pad */
+        .lotus-ripple {
+            position: absolute;
+            border-radius: 50%;
+            border: 1.5px solid rgba(212, 255, 251, 0.55);
+            pointer-events: none;
+            animation: rippleExpand 4.8s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+        }
+
+        .lotus-ripple:nth-child(1) {
+            width: 72%;
+            height: 36%;
+            bottom: 13%;
+            animation-delay: 0s;
+        }
+
+        .lotus-ripple:nth-child(2) {
+            width: 72%;
+            height: 36%;
+            bottom: 13%;
+            animation-delay: 2.4s;
+        }
+
+        @keyframes rippleExpand {
+            0% {
+                transform: scale(0.75);
+                opacity: 0.72;
+            }
+            100% {
+                transform: scale(1.42);
+                opacity: 0;
+            }
+        }
+
+        .lotus-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 16px 22px rgba(2, 36, 46, 0.42));
+        }
+
+        /* Cover Bottom Prompt (No arrow icon) */
+        .open-prompt {
+            position: relative;
+            z-index: 4;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.58rem 1.35rem;
+            border-radius: 999px;
+            background: rgba(5, 48, 59, 0.48);
+            border: 1px solid rgba(186, 255, 249, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #ecfffe;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card-container:hover .open-prompt {
+            background: rgba(10, 74, 87, 0.72);
+            border-color: rgba(180, 255, 248, 0.7);
+            transform: translateY(-2px);
+        }
+
+        /* ---------------- BACK OF FLIPPED COVER ---------------- */
+        .front-interior {
+            transform: rotateX(180deg);
+            -webkit-transform: rotateX(180deg);
+            background:
+                radial-gradient(circle at 80% 20%, rgba(24, 184, 179, 0.08), transparent 55%),
+                radial-gradient(circle at 20% 85%, rgba(227, 76, 122, 0.06), transparent 50%),
+                var(--paper-inner);
+            border: 1px solid rgba(185, 172, 148, 0.45);
+        }
+
+        .front-interior::after {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border: 1px solid rgba(201, 151, 62, 0.26);
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        /* ---------------- UNIFIED INSIDE NOTEPAD SHEET ---------------- */
+        .card-inside-sheet {
+            background:
+                radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.92), transparent 50%),
+                linear-gradient(180deg, #fdfbf7 0%, #f7f2e7 100%);
+            border: 1px solid rgba(190, 177, 153, 0.55);
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: clamp(1.3rem, 3.6vw, 1.95rem) clamp(1.35rem, 4.2vw, 2.2rem);
+            color: var(--ink-primary);
+            cursor: default;
+            overflow: hidden;
+        }
+
+        /* Subtle gold inner frame */
+        .card-inside-sheet::before {
+            content: '';
+            position: absolute;
+            inset: 11px;
+            border: 1px solid rgba(201, 151, 62, 0.34);
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        /* Soft top-hinge shadow on the inside sheet */
+        .inner-spine-shadow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 22px;
+            background: linear-gradient(to bottom, rgba(35, 28, 16, 0.11), transparent);
+            pointer-events: none;
+        }
+
+        /* Top Dedication Block */
+        .dedication-block {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(201, 151, 62, 0.32);
+            margin-bottom: 0.85rem;
+        }
+
+        .dedication-eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #6b8084;
+            font-weight: 500;
+        }
+
+        .dedication-to {
+            display: block;
+            margin-top: 0.25rem;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            color: #556f73;
+        }
+
+        .dedication-names {
+            display: block;
+            margin-top: 0.15rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.06rem, 2.9vw, 1.24rem);
+            color: #0e4d59;
+            font-weight: 500;
+        }
+
+        /* Message Body */
+        .message-body-scroll {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 0.2rem 0.15rem;
+        }
+
+        .message-text {
+            font-family: 'Lora', Georgia, serif;
+            font-size: clamp(0.88rem, 2.2vw, 0.96rem);
+            line-height: 1.68;
+            color: #1f3337;
+            font-weight: 400;
+        }
+
+        /* Footer Signature & Action Buttons */
+        .message-footer {
+            position: relative;
+            z-index: 2;
+            margin-top: 0.85rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(201, 151, 62, 0.26);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .sign-off {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(0.96rem, 2.5vw, 1.06rem);
+            color: #0e4d59;
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: auto;
+        }
+
+        .btn-card {
+            appearance: none;
+            text-decoration: none;
+            border: 1px solid rgba(14, 92, 107, 0.28);
+            background: rgba(255, 255, 255, 0.78);
+            color: #0e5c6b;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            padding: 0.46rem 0.85rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .btn-card:hover {
+            background: #0e5c6b;
+            color: #ffffff;
+            border-color: #0e5c6b;
+            transform: translateY(-1px);
+        }
+
+        .btn-sms {
+            background: #0e5c6b;
+            color: #ffffff;
+            border-color: #0e5c6b;
+        }
+
+        .btn-sms:hover {
+            background: #094450;
+            border-color: #094450;
+        }
+
+        /* Subtle ambient footer hint */
+        .bottom-hint {
+            position: fixed;
+            bottom: 0.75rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            color: rgba(208, 255, 250, 0.72);
+            text-shadow: 0 1px 4px rgba(0, 22, 28, 0.65);
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            :root {
+                --card-width: 92vw;
+                --card-height: min(610px, 84dvh);
+            }
+
+            body {
+                padding: 0.85rem 0.75rem 2.4rem;
+            }
+
+            .front-cover {
+                padding: 1.5rem 1.15rem 1.4rem;
+            }
+
+            .lotus-wrapper {
+                width: min(245px, 72%);
+            }
+
+            .card-inside-sheet {
+                padding: 1.15rem 1.15rem;
+            }
+
+            .dedication-block {
+                padding-bottom: 0.6rem;
+                margin-bottom: 0.65rem;
+            }
+
+            .message-text {
+                font-size: 0.87rem;
+                line-height: 1.62;
+            }
+
+            .message-footer {
+                margin-top: 0.65rem;
+                padding-top: 0.65rem;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bottom-Lit Crystal Water Canvas -->
+    <canvas id="waterCanvas" aria-hidden="true"></canvas>
+    <div class="ambient-pool-glow" aria-hidden="true"></div>
+
+    <!-- 3D Notepad Card Stage -->
+    <main class="stage">
+        <div class="card-container" id="cardContainer" role="button" tabindex="0" aria-label="Interactive Lotus Thank You Card. Tap to open.">
+
+            <!-- TOP-HINGED FLIPPING COVER -->
+            <div class="card-front-hinge" id="frontHinge">
+
+                <!-- Front Cover Exterior -->
+                <div class="card-face front-cover">
+                    <div class="cover-caustics"></div>
+                    <div class="spine-crease"></div>
+                    <div class="corner-ornament corner-tl"></div>
+                    <div class="corner-ornament corner-tr"></div>
+                    <div class="corner-ornament corner-bl"></div>
+                    <div class="corner-ornament corner-br"></div>
+
+                    <div class="cover-header">
+                        <div class="cover-eyebrow">With Deep Gratitude</div>
+                        <h1 class="cover-title">Thank You</h1>
+                    </div>
+
+                    <!-- Layered SVG Lotus Floating on Crystal Water -->
+                    <div class="lotus-wrapper">
+                        <div class="lotus-ripple"></div>
+                        <div class="lotus-ripple"></div>
+
+                        <svg class="lotus-svg" viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <!-- Underwater shadow & turquoise glow under lily pad -->
+                                <radialGradient id="padWaterGlow" cx="50%" cy="55%" r="50%">
+                                    <stop offset="0%" stop-color="#80fff4" stop-opacity="0.5"/>
+                                    <stop offset="60%" stop-color="#14b8b4" stop-opacity="0.22"/>
+                                    <stop offset="100%" stop-color="#065461" stop-opacity="0"/>
+                                </radialGradient>
+
+                                <!-- Emerald Lily Pad Gradient -->
+                                <radialGradient id="lilyPadGrad" cx="42%" cy="38%" r="62%">
+                                    <stop offset="0%" stop-color="#1f8a70"/>
+                                    <stop offset="55%" stop-color="#0d5e4e"/>
+                                    <stop offset="100%" stop-color="#063b33"/>
+                                </radialGradient>
+
+                                <!-- Outer Back Petals (Rich Magenta-Rose) -->
+                                <linearGradient id="petalOuter" x1="50%" y1="0%" x2="50%" y2="100%">
+                                    <stop offset="0%" stop-color="#ff8fb8"/>
+                                    <stop offset="48%" stop-color="#e63e79"/>
+                                    <stop offset="100%" stop-color="#9e1449"/>
+                                </linearGradient>
+
+                                <!-- Middle Petals (Coral-Pink Luminance) -->
+                                <linearGradient id="petalMid" x1="50%" y1="0%" x2="50%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffc2d9"/>
+                                    <stop offset="52%" stop-color="#ff5c93"/>
+                                    <stop offset="100%" stop-color="#bf1d59"/>
+                                </linearGradient>
+
+                                <!-- Inner Crown Petals (Soft Blush to Warm Amber Base) -->
+                                <linearGradient id="petalInner" x1="50%" y1="0%" x2="50%" y2="100%">
+                                    <stop offset="0%" stop-color="#fff0f6"/>
+                                    <stop offset="55%" stop-color="#ff85af"/>
+                                    <stop offset="92%" stop-color="#f59e0b"/>
+                                    <stop offset="100%" stop-color="#d97706"/>
+                                </linearGradient>
+
+                                <!-- Golden Stamen Glow -->
+                                <radialGradient id="stamenGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="65%" stop-color="#f59e0b"/>
+                                    <stop offset="100%" stop-color="#b45309"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Soft Water Caustic Halo Beneath Lily Pad -->
+                            <ellipse cx="160" cy="212" rx="138" ry="54" fill="url(#padWaterGlow)"/>
+
+                            <!-- Emerald Lily Pad with Classic V-Notch -->
+                            <g transform="translate(160, 206)">
+                                <path d="M 0,0 L 106,-14 A 112,44 0 1,0 98,17 Z"
+                                      fill="url(#lilyPadGrad)"
+                                      stroke="#34d399"
+                                      stroke-opacity="0.35"
+                                      stroke-width="1.2"/>
+                                <!-- Subtle Lily Pad Veins -->
+                                <path d="M -8,0 L -88,-10 M -6,3 L -72,22 M 0,5 L -16,38 M 4,-4 L -44,-34 M 8,-6 L 34,-36"
+                                      stroke="#6ee7b7"
+                                      stroke-opacity="0.22"
+                                      stroke-width="1.1"
+                                      stroke-linecap="round"/>
+                            </g>
+
+                            <!-- Lotus Flower Group -->
+                            <g transform="translate(160, 194)">
+                                <!-- Layer 1: Wide Horizontal Base Petals -->
+                                <path d="M 0,6 C -38,14 -96,12 -118,-10 C -92,-28 -36,-16 0,6 Z" fill="url(#petalOuter)"/>
+                                <path d="M 0,6 C 38,14 96,12 118,-10 C 92,-28 36,-16 0,6 Z" fill="url(#petalOuter)"/>
+
+                                <path d="M 0,9 C -32,26 -82,30 -104,14 C -82,-6 -34,-4 0,9 Z" fill="url(#petalOuter)"/>
+                                <path d="M 0,9 C 32,26 82,30 104,14 C 82,-6 34,-4 0,9 Z" fill="url(#petalOuter)"/>
+
+                                <!-- Layer 2: Diagonal Back Petals -->
+                                <path d="M 0,4 C -42,-16 -92,-52 -90,-84 C -60,-78 -22,-38 0,4 Z" fill="url(#petalOuter)"/>
+                                <path d="M 0,4 C 42,-16 92,-52 90,-84 C 60,-78 22,-38 0,4 Z" fill="url(#petalOuter)"/>
+
+                                <path d="M 0,2 C -28,-34 -52,-88 -42,-118 C -16,-98 -4,-46 0,2 Z" fill="url(#petalOuter)"/>
+                                <path d="M 0,2 C 28,-34 52,-88 42,-118 C 16,-98 4,-46 0,2 Z" fill="url(#petalOuter)"/>
+
+                                <!-- Layer 3: Mid-Tier Upright Petals -->
+                                <path d="M 0,4 C -36,-12 -74,-42 -70,-70 C -44,-64 -16,-30 0,4 Z" fill="url(#petalMid)"/>
+                                <path d="M 0,4 C 36,-12 74,-42 70,-70 C 44,-64 16,-30 0,4 Z" fill="url(#petalMid)"/>
+
+                                <path d="M 0,2 C -24,-28 -38,-74 -28,-102 C -8,-84 -2,-40 0,2 Z" fill="url(#petalMid)"/>
+                                <path d="M 0,2 C 24,-28 38,-74 28,-102 C 8,-84 2,-40 0,2 Z" fill="url(#petalMid)"/>
+
+                                <!-- Tall Center Crown Petal -->
+                                <path d="M 0,2 C -22,-36 -22,-88 0,-124 C 22,-88 22,-36 0,2 Z" fill="url(#petalMid)"/>
+
+                                <!-- Golden Stamen Core -->
+                                <ellipse cx="0" cy="-22" rx="18" ry="12" fill="url(#stamenGlow)"/>
+                                <g stroke="#fde047" stroke-width="1.6" stroke-linecap="round">
+                                    <line x1="-11" y1="-20" x2="-15" y2="-38"/>
+                                    <line x1="-5" y1="-22" x2="-7" y2="-43"/>
+                                    <line x1="0" y1="-23" x2="0" y2="-45"/>
+                                    <line x1="5" y1="-22" x2="7" y2="-43"/>
+                                    <line x1="11" y1="-20" x2="15" y2="-38"/>
+                                </g>
+                                <g fill="#fffbeb">
+                                    <circle cx="-15" cy="-39" r="2.2"/>
+                                    <circle cx="-7" cy="-44" r="2.3"/>
+                                    <circle cx="0" cy="-46" r="2.5"/>
+                                    <circle cx="7" cy="-44" r="2.3"/>
+                                    <circle cx="15" cy="-39" r="2.2"/>
+                                </g>
+
+                                <!-- Layer 4: Inner Cupped Petals Framing the Golden Core -->
+                                <path d="M 0,4 C -24,-10 -42,-44 -34,-74 C -16,-60 -6,-26 0,4 Z" fill="url(#petalInner)"/>
+                                <path d="M 0,4 C 24,-10 42,-44 34,-74 C 16,-60 6,-26 0,4 Z" fill="url(#petalInner)"/>
+
+                                <path d="M 0,5 C -16,-18 -18,-56 0,-84 C 18,-56 16,-18 0,5 Z" fill="url(#petalInner)"/>
+
+                                <!-- Front Lower Cupped Petals -->
+                                <path d="M 0,10 C -22,26 -56,34 -72,22 C -56,6 -22,4 0,10 Z" fill="url(#petalInner)"/>
+                                <path d="M 0,10 C 22,26 56,34 72,22 C 56,6 22,4 0,10 Z" fill="url(#petalInner)"/>
+
+                                <!-- Front Center Drop Petal -->
+                                <path d="M 0,10 C -14,24 -14,42 0,48 C 14,42 14,24 0,10 Z" fill="url(#petalInner)"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="open-prompt">
+                        <span>Tap to Open</span>
+                    </div>
+                </div>
+
+                <!-- Back of Flipped Cover (Flips upward above the top hinge) -->
+                <div class="card-face front-interior" aria-hidden="true"></div>
+
+            </div>
+
+            <!-- UNIFIED INSIDE NOTEPAD SHEET -->
+            <div class="card-leaf card-inside-sheet" id="insideSheet">
+                <div class="inner-spine-shadow"></div>
+
+                <div class="dedication-block">
+                    <div class="dedication-eyebrow">A NOTE OF APPRECIATION</div>
+                    <span class="dedication-to">To:</span>
+                    <span class="dedication-names">Connie Robinson and Dr. Hatch</span>
+                </div>
+
+                <div class="message-body-scroll">
+                    <p class="message-text" id="displayMessage">Thank you both for your time and efforts; I look forward to learning more about our community and how I can contribute best. Ideally, I would love to open my own high-tech school for our community that is based on performance-bands, and focused on applied learning in aerospace and motorsport engineering. Scholars will explore aerodynamics, fluid mechanics, thermodynamics, and embedded microelectronics, while building reading skills through functionality.</p>
+                </div>
+
+                <div class="message-footer">
+                    <span class="sign-off" id="displaySignoff">Warmly, Desiree Michael</span>
+                    <div class="card-actions">
+                        <a href="sms:+16027856402" class="btn-card btn-sms" id="smsBtn" aria-label="Send an SMS text message to Desiree Michael at 602-785-6402">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            <span>Send SMS</span>
+                        </a>
+                        <button type="button" class="btn-card btn-close" id="closeBtn">
+                            <span>Close Card</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <p class="bottom-hint">Move cursor across the water for ripples &bull; Tap card to open</p>
+
+    <script>
+        (function () {
+            /* ----------------------------------------------------------------
+               1. CARD OPEN / CLOSE INTERACTION
+            ---------------------------------------------------------------- */
+            const cardContainer = document.getElementById('cardContainer');
+            const closeBtn = document.getElementById('closeBtn');
+            const smsBtn = document.getElementById('smsBtn');
+            let isOpen = false;
+
+            function openCard() {
+                if (!isOpen) {
+                    isOpen = true;
+                    cardContainer.classList.add('is-open');
+                }
+            }
+
+            function closeCard(e) {
+                if (e) e.stopPropagation();
+                if (isOpen) {
+                    isOpen = false;
+                    cardContainer.classList.remove('is-open');
+                }
+            }
+
+            if (smsBtn) {
+                smsBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                });
+            }
+
+            cardContainer.addEventListener('click', function () {
+                if (!isOpen) {
+                    openCard();
+                }
+            });
+
+            cardContainer.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    if (!isOpen) {
+                        e.preventDefault();
+                        openCard();
+                    }
+                } else if (e.key === 'Escape' && isOpen) {
+                    closeCard(e);
+                }
+            });
+
+            closeBtn.addEventListener('click', closeCard);
+
+            /* ----------------------------------------------------------------
+               2. CRYSTAL BOTTOM-LIT WATER SHADER & INTERACTIVE RIPPLES
+            ---------------------------------------------------------------- */
+            const canvas = document.getElementById('waterCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let time = 0;
+
+            const ripples = [];
+            const motes = [];
+            const MOTE_COUNT = 34;
+
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function initMotes() {
+                motes.length = 0;
+                for (let i = 0; i < MOTE_COUNT; i++) {
+                    motes.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: 1.2 + Math.random() * 2.6,
+                        speedY: 0.15 + Math.random() * 0.35,
+                        drift: Math.random() * Math.PI * 2,
+                        alpha: 0.25 + Math.random() * 0.45
+                    });
+                }
+            }
+
+            function spawnRipple(x, y, maxRadius, strength) {
+                ripples.push({
+                    x: x,
+                    y: y,
+                    radius: 4,
+                    maxRadius: maxRadius || 150,
+                    alpha: strength || 0.45,
+                    speed: 1.6 + Math.random() * 0.7
+                });
+                if (ripples.length > 28) {
+                    ripples.shift();
+                }
+            }
+
+            let lastMoveTime = 0;
+            window.addEventListener('mousemove', function (e) {
+                const now = performance.now();
+                if (now - lastMoveTime > 75) {
+                    spawnRipple(e.clientX, e.clientY, 125, 0.34);
+                    lastMoveTime = now;
+                }
+            }, { passive: true });
+
+            window.addEventListener('touchstart', function (e) {
+                if (e.touches && e.touches[0]) {
+                    spawnRipple(e.touches[0].clientX, e.touches[0].clientY, 165, 0.48);
+                }
+            }, { passive: true });
+
+            window.addEventListener('click', function (e) {
+                spawnRipple(e.clientX, e.clientY, 190, 0.52);
+            });
+
+            function drawCaustics() {
+                const baseGrad = ctx.createRadialGradient(
+                    width * 0.5, height * 0.48, width * 0.04,
+                    width * 0.5, height * 0.5, Math.max(width, height) * 0.78
+                );
+                baseGrad.addColorStop(0, '#1bd4cc');
+                baseGrad.addColorStop(0.38, '#0c8b96');
+                baseGrad.addColorStop(0.75, '#05515e');
+                baseGrad.addColorStop(1, '#022a33');
+
+                ctx.fillStyle = baseGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+
+                const cellCount = 7;
+                for (let i = 0; i < cellCount; i++) {
+                    const phase = time * 0.00055 + i * 1.15;
+                    const cx = width * (0.5 + 0.34 * Math.cos(phase * 0.9 + i));
+                    const cy = height * (0.5 + 0.32 * Math.sin(phase * 0.75 + i * 1.4));
+                    const rx = Math.max(width, height) * (0.24 + 0.06 * Math.sin(phase * 1.3));
+                    const ry = rx * 0.78;
+
+                    const cGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, rx);
+                    cGrad.addColorStop(0, 'rgba(130, 255, 244, 0.14)');
+                    cGrad.addColorStop(0.55, 'rgba(42, 212, 206, 0.06)');
+                    cGrad.addColorStop(1, 'rgba(6, 92, 104, 0)');
+
+                    ctx.fillStyle = cGrad;
+                    ctx.beginPath();
+                    ctx.ellipse(cx, cy, rx, ry, phase * 0.3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.strokeStyle = 'rgba(175, 255, 248, 0.09)';
+                ctx.lineWidth = 1.5;
+                for (let w = 0; w < 5; w++) {
+                    ctx.beginPath();
+                    const yBase = (height / 5) * w + 40;
+                    for (let x = 0; x <= width; x += 36) {
+                        const yOffset = Math.sin(x * 0.008 + time * 0.0012 + w) * 18 +
+                                        Math.cos(x * 0.015 - time * 0.0009) * 10;
+                        if (x === 0) ctx.moveTo(x, yBase + yOffset);
+                        else ctx.lineTo(x, yBase + yOffset);
+                    }
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            function drawMotes() {
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+                for (let i = 0; i < motes.length; i++) {
+                    const m = motes[i];
+                    m.y -= m.speedY;
+                    m.x += Math.sin(time * 0.001 + m.drift) * 0.25;
+
+                    if (m.y < -10) {
+                        m.y = height + 10;
+                        m.x = Math.random() * width;
+                    }
+
+                    ctx.fillStyle = 'rgba(205, 255, 250, ' + m.alpha + ')';
+                    ctx.beginPath();
+                    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            function drawRipples() {
+                ctx.save();
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const r = ripples[i];
+                    r.radius += r.speed;
+                    r.alpha *= 0.972;
+
+                    if (r.radius >= r.maxRadius || r.alpha <= 0.01) {
+                        ripples.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.strokeStyle = 'rgba(200, 255, 251, ' + r.alpha + ')';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.ellipse(r.x, r.y, r.radius, r.radius * 0.62, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    if (r.radius > 22) {
+                        ctx.strokeStyle = 'rgba(130, 245, 238, ' + (r.alpha * 0.5) + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.ellipse(r.x, r.y, r.radius * 0.68, r.radius * 0.42, 0, 0, Math.PI * 2);
+                        ctx.stroke();
+                    }
+                }
+                ctx.restore();
+            }
+
+            function animate(now) {
+                time = now || 0;
+                drawCaustics();
+                drawMotes();
+                drawRipples();
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            window.addEventListener('load', function () {
+                resizeCanvas();
+                initMotes();
+                spawnRipple(width * 0.5, height * 0.5, 220, 0.35);
+                requestAnimationFrame(animate);
+            });
+        })();
+    </script>
+</body>
+</html>
